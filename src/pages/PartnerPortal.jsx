@@ -551,31 +551,39 @@ function PartnerDashboard({ email, onLogout }) {
 
   return (
     <div className="pdb-root">
-      <div className="pdb-topbar">
-        <div className="pdb-topbar-title">
-          <span className="pdb-topbar-name">{partner.restaurantName}</span>
-          <StatusBadge status={partner.status} />
-        </div>
-        <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <button className="pp-btn-outline" onClick={load}>
-            ↻ Refresh
-          </button>
-          <button
-            className="pp-logout-btn"
-            onClick={onLogout}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              padding: "8px 12px",
-              cursor: "pointer",
-            }}
-          >
-            <LogOut size={16} />
-            <span>Logout</span>
-          </button>
-        </div>
-      </div>
+  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3">
+
+  {/* Left */}
+  <div className="flex items-center justify-between w-full sm:w-auto">
+    <div className="pdb-topbar-title flex items-center gap-2">
+      <span className="pdb-topbar-name truncate max-w-[150px] sm:max-w-none">
+        {partner.restaurantName}
+      </span>
+      <StatusBadge status={partner.status} />
+    </div>
+  </div>
+
+  {/* Right Buttons */}
+  <div className="flex w-full sm:w-auto gap-2">
+
+    <button
+      className="pp-btn-outline flex-1 sm:flex-none text-center"
+      onClick={load}
+    >
+      ↻ Refresh
+    </button>
+
+    <button
+      className="pp-logout-btn flex-1 sm:flex-none flex items-center justify-center gap-1 px-3 py-2"
+      onClick={onLogout}
+    >
+      <LogOut size={16} />
+      <span>Logout</span>
+    </button>
+
+  </div>
+
+</div>
       {!isLive && (
         <div className="pdb-banner">
           <span>⏳</span>
@@ -590,8 +598,8 @@ function PartnerDashboard({ email, onLogout }) {
         </div>
       )}
 
-      <div className="pdb-body">
-        <div className="pdb-info-col">
+      <div className="flex flex-col lg:flex-row gap-4 p-3">
+        <div className="w-full lg:w-[320px] flex flex-col gap-4">
           <div className="pdb-info-card">
             <div className="pdb-info-img-wrap-big">
               <img
@@ -651,36 +659,53 @@ function PartnerDashboard({ email, onLogout }) {
               </div>
             </div>
           </div>
-          <div className="pdb-stats-mini">
-            <div className="pdb-mini-stat">
-              <strong>{cats.reduce((s, c) => s + c.items.length, 0)}</strong>
-              <span>Menu Items</span>
-            </div>
-            <div className="pdb-mini-stat">
-              <strong>{cats.length}</strong>
-              <span>Categories</span>
-            </div>
-            <div className="pdb-mini-stat">
-              <strong>{isLive ? "🟢" : "🟡"}</strong>
-              <span>{isLive ? "Live" : "Pending"}</span>
-            </div>
-          </div>
+<div className="grid grid-cols-3 sm:grid-cols-3 gap-2">
+
+  <div className="bg-white rounded-xl p-3 text-center shadow-sm">
+    <strong className="block text-lg font-bold">
+      {cats.reduce((s, c) => s + c.items.length, 0)}
+    </strong>
+    <span className="text-xs text-gray-500">Menu Items</span>
+  </div>
+
+  <div className="bg-white rounded-xl p-3 text-center shadow-sm">
+    <strong className="block text-lg font-bold">
+      {cats.length}
+    </strong>
+    <span className="text-xs text-gray-500">Categories</span>
+  </div>
+
+  <div className="bg-white rounded-xl p-3 text-center shadow-sm">
+    <strong className="block text-lg font-bold">
+      {isLive ? "🟢" : "🟡"}
+    </strong>
+    <span className="text-xs text-gray-500">
+      {isLive ? "Live" : "Pending"}
+    </span>
+  </div>
+
+</div>
         </div>
-        <div className="pdb-menu-col">
-          <div className="pdb-menu-header">
-            <div className="pdb-menu-title">Menu Management</div>
-            <button
-              className="pp-btn-primary"
-              onClick={() => {
-                setEditItem(null);
-                setShowItemModal(true);
-              }}
-            >
-              + Add Item
-            </button>
-          </div>
+        <div className="flex-1">
+   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+
+  <div className="pdb-menu-title text-lg font-bold">
+    Menu Management
+  </div>
+
+  <button
+    className="pp-btn-primary w-full sm:w-auto text-center"
+    onClick={() => {
+      setEditItem(null);
+      setShowItemModal(true);
+    }}
+  >
+    + Add Item
+  </button>
+
+</div>
           {cats.length > 0 && (
-            <div className="pdb-cat-tabs">
+           <div className="flex gap-2 overflow-x-auto pb-2">
               {cats.map((c, i) => (
                 <button
                   key={c.title}
@@ -713,7 +738,7 @@ function PartnerDashboard({ email, onLogout }) {
               </button>
             </div>
           ) : (
-            <div className="pdb-items-grid">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {currentCat?.items.map((item) => (
                 <div key={item.id} className="pdb-item-card">
                   <div className="pdb-item-img-wrap">
@@ -739,27 +764,31 @@ function PartnerDashboard({ email, onLogout }) {
                     )}
                     <div className="pdb-item-price">₹{item.price}</div>
                   </div>
-                  <div className="pdb-item-actions">
-                    <button
-                      className="pdb-action-btn edit"
-                      onClick={() => {
-                        setEditItem({ ...item, _cat: currentCat.title });
-                        setShowItemModal(true);
-                      }}
-                    >
-                      {" "}
-                      Edit
-                    </button>
-                    <button
-                      className={`pdb-action-btn delete ${deleting === item.id ? "loading" : ""}`}
-                      onClick={() =>
-                        handleDeleteItem(partner.linkedRestaurantId, item.id)
-                      }
-                      disabled={deleting === item.id}
-                    >
-                      {deleting === item.id ? "…" : " Delete"}
-                    </button>
-                  </div>
+             <div className="flex gap-2 mt-2">
+
+  <button
+    className="flex-1 px-3 py-2 rounded-lg text-sm font-semibold bg-blue-50 text-blue-600 hover:bg-blue-100 transition"
+    onClick={() => {
+      setEditItem({ ...item, _cat: currentCat.title });
+      setShowItemModal(true);
+    }}
+  >
+     Edit
+  </button>
+
+  <button
+    className={`flex-1 px-3 py-2 rounded-lg text-sm font-semibold bg-red-50 text-red-600 hover:bg-red-100 transition ${
+      deleting === item.id ? "opacity-50 cursor-not-allowed" : ""
+    }`}
+    onClick={() =>
+      handleDeleteItem(partner.linkedRestaurantId, item.id)
+    }
+    disabled={deleting === item.id}
+  >
+    {deleting === item.id ? "..." : " Delete"}
+  </button>
+
+</div>
                 </div>
               ))}
             </div>
@@ -1785,7 +1814,7 @@ function PartnerNav({ setView, handleAdminAuth, statusData }) {
           Delish <em>Partner</em>
         </span>
       </div>
-      <div className="pp-nav-links">
+      <div className="hidden md:flex items-center gap-3">
         <button className="pp-nav-admin-btn" onClick={handleAdminAuth}>
           <ShieldCheck size={16} /> Admin
         </button>

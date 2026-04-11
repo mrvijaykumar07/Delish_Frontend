@@ -2308,3 +2308,240 @@
 .pp-nav-admin-btn:hover {
   opacity: 1;
 }
+/* ================= MOBILE RESPONSIVE FIX ================= */
+
+@media (max-width: 768px) {
+
+  /* Dashboard Layout */
+  .pdb-body {
+    flex-direction: column;
+    gap: 16px;
+    padding: 12px;
+  }
+
+  .pdb-info-col,
+  .pdb-menu-col {
+    width: 100%;
+  }
+
+  /* Topbar */
+  .pdb-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pdb-topbar-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  /* Info card */
+  .pdb-info-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pdb-info-img-wrap-big {
+    width: 100%;
+    height: 180px;
+  }
+
+  /* Stats */
+  .pdb-stats-mini {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* Menu tabs */
+  .pdb-cat-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .pdb-cat-tab {
+    flex-shrink: 0;
+  }
+
+  /* Items grid */
+  .pdb-items-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Item card */
+  .pdb-item-card {
+    flex-direction: column;
+  }
+
+  /* Buttons */
+  .pp-btn-primary,
+  .pp-btn-outline {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Modal */
+  .pdb-modal {
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  /* Forms */
+  .pp-field-row2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small devices */
+@media (max-width: 480px) {
+  .pdb-topbar-name {
+    font-size: 1rem;
+  }
+
+  .pdb-item-name {
+    font-size: 0.9rem;
+  }
+
+  .pdb-item-price {
+    font-size: 0.9rem;
+  }
+
+  .pp-btn-primary {
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Admin Panel Mobile */
+@media (max-width: 768px) {
+  .ap-root {
+    flex-direction: column;
+  }
+
+  .ap-sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .ap-content {
+    padding: 12px;
+  }
+
+  .ap-table-wrap {
+    overflow-x: auto;
+  }
+}
+
+/* ================= DASHBOARD FIX ================= */
+
+.pdb-body {
+  display: flex;
+  gap: 20px;
+}
+
+.pdb-info-col {
+  flex: 0 0 320px;
+}
+
+.pdb-menu-col {
+  flex: 1;
+}
+
+/* Grid fix */
+.pdb-items-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+
+  .pdb-body {
+    flex-direction: column;
+    padding: 10px;
+  }
+
+  .pdb-info-col,
+  .pdb-menu-col {
+    width: 100%;
+  }
+
+  /* 🔥 IMPORTANT */
+  .pdb-items-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Topbar fix */
+  .pdb-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pdb-topbar > div {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .pp-btn-primary,
+  .pp-btn-outline {
+    width: 100%;
+  }
+
+  /* Fix image */
+  .pdb-info-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Tabs scroll */
+  .pdb-cat-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+}
+
+/* Prevent scroll */
+body {
+  overflow-x: hidden;
+}
+.pdb-topbar-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.ap-table-wrap {
+  overflow-x: auto;
+}
+/* 🔥 FORCE MOBILE RESPONSIVE FIX */
+@media (max-width: 768px) {
+
+  .pdb-info-card,
+  .pdb-menu-header,
+  .pdb-item-card {
+    width: 100% !important;
+  }
+
+  .pdb-topbar-actions {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .pdb-item-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .pdb-item-card {
+    padding: 12px !important;
+  }
+
+}

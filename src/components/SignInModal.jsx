@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { X, Zap, Phone, ArrowLeft, Loader, CheckCircle, User, Mail } from 'lucide-react';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+const API = import.meta.env.VITE_API_URL ;
 
 // ── OTP digit input — single input styled as segmented boxes ──────────────
 const OtpInput = ({ value, onChange }) => {

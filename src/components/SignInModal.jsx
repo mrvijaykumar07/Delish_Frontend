@@ -223,7 +223,7 @@ const SignInModal = ({ onClose, onSuccess }) => {
               <p className="text-gray-400 text-xs mb-5">Get access to your Orders, Wishlist and Recommendations</p>
 
               {/* Phone input */}
-              <div className="flex items-center border-2 border-gray-200 rounded-xl overflow-hidden mb-3 focus-within:border-[#fc8019] transition-colors">
+              {/* <div className="flex items-center border-2 border-gray-200 rounded-xl overflow-hidden mb-3 focus-within:border-[#fc8019] transition-colors">
                 <div className="px-3 py-3 bg-gray-50 border-r border-gray-200 text-sm font-bold text-[#282c3f] flex-shrink-0 flex items-center gap-1.5">
                   <span>🇮🇳</span> +91
                 </div>
@@ -237,23 +237,23 @@ const SignInModal = ({ onClose, onSuccess }) => {
                   className="flex-1 px-4 py-3 text-sm text-[#282c3f] outline-none bg-white placeholder-gray-400"
                   autoFocus
                 />
-              </div>
+              </div> */}
 
               {error && <p className="text-red-500 text-xs mb-3">{error}</p>}
 
-              <button
+              {/* <button
                 onClick={sendOtp}
                 disabled={loading || phone.length < 10}
                 className="w-full bg-[#fc8019] hover:bg-orange-600 disabled:opacity-60 text-white font-bold py-3.5 rounded-xl transition-all text-sm mb-4 flex items-center justify-center gap-2 active:scale-[0.98]"
               >
                 {loading ? <Loader size={16} className="animate-spin" /> : <Phone size={16} />}
                 {loading ? 'Sending OTP…' : 'Send OTP'}
-              </button>
+              </button> */}
 
               {/* Divider */}
               <div className="flex items-center gap-3 mb-4">
                 <div className="flex-1 h-px bg-gray-200" />
-                <span className="text-xs text-gray-400">OR</span>
+                {/* <span className="text-xs text-gray-400">OR</span> */}
                 <div className="flex-1 h-px bg-gray-200" />
               </div>
 

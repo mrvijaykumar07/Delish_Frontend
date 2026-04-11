@@ -33,6 +33,7 @@ function App() {
                       <Route path="/checkout" element={<Checkout />} />
                       <Route path="/profile" element={<Profile />} />
                       <Route path="/auth/callback" element={<AuthCallback />} />
+                      
                     </Routes>
                   </main>
                 </div>
